@@ -1,211 +1,159 @@
-
 /* Basic reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: sans-serif;
+    font-family: Arial, sans-serif;
 }
 
-/* Page styling */
+/* Body styling */
 body {
-    background-color: #e8f0f8;
-    color: #333;
-    font-size: 14px;
-}
-
-/* Header */
-header {
-    background-color: #007BFF;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    font-size: 22px;
-    font-weight: bold;
-}
-
-/* Main content */
-article {
-    padding: 20px;
-}
-
-/* Form container */
-form {
-    max-width: 600px;
-    margin: 20px auto;
-    padding: 25px;
     background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 10px;
 }
 
-/* Form note */
-.form-note {
-    font-size: 12px;
-    color: #555;
-    margin-bottom: 15px;
-}
-
-/* Required field asterisk */
-.required {
-    color: red;
+/* Header styling */
+header {
+    text-align: center;
+    font-size: 24px;
     font-weight: bold;
+    margin: 15px 0;
+}
+
+/* Container styling */
+form {
+    max-width: 850px;
+    margin: 1em auto;
+    padding: 20px;
+    background-color: #c5ddfc;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 /* Fieldset styling */
 fieldset {
+    background-color: #dcecff;
     border: 1px solid #ccc;
-    border-radius: 6px;
-    padding: 20px;
+    border-radius: 12px;
+    padding: 18px;
     margin-bottom: 20px;
+    position: relative;
 }
 
 /* Legend styling */
 legend {
-    color: #e74c3c;
+    background-color: #ff6347;
+    color: white;
     font-weight: bold;
-    font-size: 16px;
-    padding: 0 8px;
+    text-align: center;
+    border: 1px solid green;
+    border-radius: 15px;
+    padding: 2px 18px;
 }
 
 /* Label styling */
 label {
     display: block;
-    margin-top: 12px;
-    margin-bottom: 5px;
     font-weight: bold;
-    color: #333;
+    font-size: 16px;
+    margin: 8px 0;
+    color: black;
 }
 
 /* Input and select styling */
 input[type="text"],
 input[type="email"],
 select {
-    width: 100%;
-    padding: 10px;
-    margin-top: 4px;
+    display: block;
+    width: calc(100% - 36px);
+    margin: 8px 18px 12px;
+    padding: 18px;
+    font-size: 16px;
+    background-color: white;
     border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 13px;
-    background-color: #fff;
+    border-radius: 12px;
 }
 
-/* Focus effect */
+/* Focus styling */
 input:focus,
 select:focus {
     outline: none;
-    border-color: #007BFF;
-    box-shadow: 0 0 4px rgba(0, 123, 255, 0.4);
-}
-
-/* Requirement text */
-.field-requirement {
-    display: block;
-    font-size: 11px;
-    color: #777;
-    margin-top: 4px;
-    margin-bottom: 10px;
-    font-weight: normal;
+    border: 2px solid #007bff;
 }
 
 /* Radio buttons */
-.radio-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    margin-top: 10px;
-}
-
-.radio-group label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0;
-    font-weight: normal;
-}
-
 input[type="radio"] {
-    accent-color: #007BFF;
+    margin-right: 6px;
+    accent-color: #007bff;
 }
 
-/* Terms and Conditions */
-.terms-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: normal;
-}
-
+/* Checkbox styling */
 input[type="checkbox"] {
-    accent-color: #007BFF;
+    margin-right: 12px;
+    accent-color: #007bff;
 }
 
 /* Submit button */
-button[type="submit"] {
+input[type="submit"] {
     display: block;
-    width: 100%;
+    width: calc(100% - 36px);
+    margin: 10px 18px 0;
     padding: 12px;
-    margin-top: 15px;
-    border: none;
-    border-radius: 5px;
-    background-color: #007BFF;
+    font-size: 20px;
     color: white;
-    font-size: 15px;
-    font-weight: bold;
+    background-color: #007bff;
+    border: none;
+    border-radius: 12px;
     cursor: pointer;
 }
 
 /* Button hover */
-button[type="submit"]:hover {
+input[type="submit"]:hover {
     background-color: #0056b3;
 }
 
-/* Valid and invalid fields */
-input:required:invalid,
-select:required:invalid {
-    border-color: #ccc;
+/* Required field indicator */
+.required {
+    color: red;
+    font-weight: bold;
 }
 
-input:focus:invalid,
-select:focus:invalid {
-    border-color: #e74c3c;
-}
-
-input:focus:valid,
-select:focus:valid {
-    border-color: #28a745;
-}
-
-/* Footer */
-footer {
-    text-align: center;
-    padding: 15px;
-    color: #555;
+/* Requirements text below fields */
+.requirement {
+    display: block;
     font-size: 12px;
+    color: #555;
+    margin: -6px 18px 12px;
 }
 
 /* Responsive adjustments */
 @media (max-width: 600px) {
-
-    header {
-        font-size: 18px;
-    }
-
-    article {
-        padding: 10px;
+    body {
+        padding: 5px;
     }
 
     form {
-        padding: 15px;
+        padding: 12px;
     }
 
     fieldset {
         padding: 12px;
     }
 
-    .radio-group {
-        flex-direction: column;
-        gap: 10px;
+    input[type="text"],
+    input[type="email"],
+    select {
+        width: 100%;
+        margin: 8px 0 12px;
     }
 
+    input[type="submit"] {
+        width: 100%;
+        margin: 10px 0 0;
+    }
+
+    /* Adjust requirement text on mobile */
+    .requirement {
+        margin: -6px 0 12px;
+    }
 }

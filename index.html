@@ -1,268 +1,163 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
-
     <title>Responsive Form</title>
 
+    <!-- Ligação ao ficheiro CSS -->
     <link rel="stylesheet" href="style.css">
 
-    <script src="loadloc.js" defer></script>
+    <!-- Carregamento dinâmico dos países -->
+    <script type="text/javascript" src="loadloc.js" defer></script>
     <script src="validation.js" defer></script>
 </head>
 
 <body>
 
-<header>
-    Using CSS to style an HTML Form
-</header>
+<header>Using CSS to style an HTML Form</header>
 
 <article>
+    <div>
+        <form id="myform" action="">
 
-    <form id="myform" action="" method="post">
+            <!-- Personal Information -->
+            <fieldset>
+                <legend>Personal Information</legend>
 
-        <p class="form-note">
-            Fields marked with <span class="required">*</span> are required.
-        </p>
+                <label for="title">Title</label>
+                <select id="title" name="title">
+                    <option value="Mr.">Mr.</option>
+                    <option value="Mrs.">Mrs.</option>
+                    <option value="Ms.">Ms.</option>
+                    <option value="Dr.">Dr.</option>
+                </select>
 
-        <!-- Personal Information -->
-        <fieldset>
-            <legend>Personal Information</legend>
+                <label for="firstname">First name <span class="required">*</span></label>
+                <input type="text" id="firstname" name="firstname"
+                       placeholder="Your first name here" required>
+                <small class="requirement">Required. Enter your first name.</small>
 
-            <label for="title">Title:</label>
-            <select id="title" name="title">
-                <option value="">Select a title</option>
-                <option value="Mr">Mr.</option>
-                <option value="Mrs">Mrs.</option>
-                <option value="Ms">Ms.</option>
-            </select>
-            <small class="field-requirement">Optional field.</small>
+                <label for="lastname">Last name <span class="required">*</span></label>
+                <input type="text" id="lastname" name="lastname"
+                       placeholder="Your last name here" required>
+                <small class="requirement">Required. Enter your last name.</small>
 
-            <label for="firstname">
-                First Name: <span class="required">*</span>
-            </label>
-            <input
-                    type="text"
-                    id="firstname"
-                    name="firstname"
-                    placeholder="Enter your first name"
-                    autocomplete="given-name"
-                    required
-            >
-            <small class="field-requirement">
-                This field is required.
-            </small>
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email"
+                       placeholder="youremail@server.com" required>
+                <small class="requirement">Required. Enter a valid email address.</small>
+            </fieldset>
 
-            <label for="lastname">
-                Last Name: <span class="required">*</span>
-            </label>
-            <input
-                    type="text"
-                    id="lastname"
-                    name="lastname"
-                    placeholder="Enter your last name"
-                    autocomplete="family-name"
-                    required
-            >
-            <small class="field-requirement">
-                This field is required.
-            </small>
+            <!-- Address -->
+            <fieldset>
+                <legend>Address</legend>
 
-            <label for="email">
-                Email: <span class="required">*</span>
-            </label>
-            <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="name@example.com"
-                    autocomplete="email"
-                    required
-            >
-            <small class="field-requirement">
-                Enter a valid email address (e.g. name@example.com).
-            </small>
+                <label for="street">Street <span class="required">*</span></label>
+                <input type="text" id="street" name="street"
+                       placeholder="Street, number, apartment" required>
+                <small class="requirement">Required. Enter your street and house number.</small>
 
-        </fieldset>
+                <label for="city">City <span class="required">*</span></label>
+                <input type="text" id="city" name="city"
+                       placeholder="City" required>
+                <small class="requirement">Required. Enter your city.</small>
 
-        <!-- Address -->
-        <fieldset>
-            <legend>Address</legend>
+                <label for="state">State/Region</label>
+                <input type="text" id="state" name="state"
+                       placeholder="State">
 
-            <label for="street">
-                Street: <span class="required">*</span>
-            </label>
-            <input
-                    type="text"
-                    id="street"
-                    name="street"
-                    placeholder="Enter your street"
-                    autocomplete="street-address"
-                    required
-            >
-            <small class="field-requirement">
-                Enter your street address.
-            </small>
+                <label for="postalcode">Postal code <span class="required">*</span></label>
+                <input type="text" id="postalcode" name="postalcode"
+                       placeholder="Postcode"
+                       pattern="[0-9]{4}-[0-9]{3}" required>
+                <small class="requirement">Required. Format: 1234-567.</small>
 
-            <label for="city">
-                City: <span class="required">*</span>
-            </label>
-            <input
-                    type="text"
-                    id="city"
-                    name="city"
-                    placeholder="Enter your city"
-                    autocomplete="address-level2"
-                    required
-            >
-            <small class="field-requirement">
-                Enter the name of your city.
-            </small>
+                <label for="loc">Country <span class="required">*</span></label>
+                <select id="loc" name="country1" required>
+                </select>
+                <small class="requirement">Required. Select your country.</small>
+            </fieldset>
 
-            <label for="postalcode">
-                Postal Code: <span class="required">*</span>
-            </label>
-            <input
-                    type="text"
-                    id="postalcode"
-                    name="postalcode"
-                    placeholder="0000-000"
-                    pattern="[0-9]{4}-[0-9]{3}"
-                    autocomplete="postal-code"
-                    required
-            >
-            <small class="field-requirement">
-                Required format: DDDD-DDD (e.g. 4900-000).
-            </small>
+            <!-- Payment Details -->
+            <fieldset>
+                <legend>Payment details</legend>
 
-            <label for="loc">
-                Country: <span class="required">*</span>
-            </label>
-            <select id="loc" name="country" autocomplete="country-name" required>
-                <option value="">Select a country</option>
-            </select>
-            <small class="field-requirement">
-                Select your country.
-            </small>
+                <!-- Credit Card -->
+                <fieldset>
+                    <legend>Credit Card <span class="required">*</span></legend>
 
-        </fieldset>
+                    <label>
+                        <input type="radio" name="cardtype"
+                               value="American Express" required>
+                        American Express
+                    </label>
 
-        <!-- Payment Details -->
-        <fieldset>
-            <legend>Payment Details</legend>
+                    <label>
+                        <input type="radio" name="cardtype"
+                               value="Mastercard">
+                        Mastercard
+                    </label>
 
-            <label>
-                Credit Card Type: <span class="required">*</span>
-            </label>
+                    <label>
+                        <input type="radio" name="cardtype"
+                               value="Visa">
+                        Visa
+                    </label>
 
-            <div class="radio-group">
+                    <label>
+                        <input type="radio" name="cardtype"
+                               value="SAS Card">
+                        SAS Card
+                    </label>
 
-                <label>
-                    <input
-                            type="radio"
-                            name="cardtype"
-                            value="Visa"
-                            required
-                    >
-                    Visa
-                </label>
+                    <small class="requirement">Required. Select one credit card type.</small>
+                </fieldset>
 
-                <label>
-                    <input
-                            type="radio"
-                            name="cardtype"
-                            value="Mastercard"
-                    >
-                    Mastercard
-                </label>
+                <label for="cardnumber">Card number <span class="required">*</span></label>
+                <input type="text" id="cardnumber" name="cardnumber"
+                       placeholder="Card number"
+                       pattern="[0-9]{13,19}" required>
+                <small class="requirement">Required. Enter between 13 and 19 digits.</small>
 
-                <label>
-                    <input
-                            type="radio"
-                            name="cardtype"
-                            value="SAS"
-                    >
-                    SAS
-                </label>
+                <label for="expiry">Expiry date <span class="required">*</span></label>
+                <input type="text" id="expiry" name="expiry"
+                       placeholder="MM/YY"
+                       pattern="(0[1-9]|1[0-2])/[0-9]{2}" required>
+                <small class="requirement">Required. Format: MM/YY (e.g. 05/28).</small>
 
-            </div>
+                <label for="cvv">CVV <span class="required">*</span></label>
+                <input type="text" id="cvv" name="cvv"
+                       placeholder="XXX"
+                       pattern="[0-9]{3,4}" required>
+                <small class="requirement">Required. Enter 3 or 4 digits.</small>
 
-            <small class="field-requirement">
-                Select one credit card type.
-            </small>
+                <!-- Terms and Conditions -->
+                <fieldset>
+                    <legend>Terms and Conditions</legend>
 
-            <label for="cardnumber">
-                Card Number: <span class="required">*</span>
-            </label>
-            <input
-                    type="text"
-                    id="cardnumber"
-                    name="cardnumber"
-                    placeholder="Enter your card number"
-                    inputmode="numeric"
-                    autocomplete="cc-number"
-                    required
-            >
-            <small class="field-requirement">
-                Enter between 13 and 19 digits.
-            </small>
+                    <label for="terms">
+                        <input type="checkbox" id="terms"
+                               name="terms" required>
+                        I agree to the terms and conditions
+                        <span class="required">*</span>
+                    </label>
 
-            <label for="expirydate">
-                Expiry Date: <span class="required">*</span>
-            </label>
-            <input
-                    type="text"
-                    id="expirydate"
-                    name="expirydate"
-                    placeholder="MM/YYYY"
-                    pattern="(0[1-9]|1[0-2])/[0-9]{4}"
-                    autocomplete="cc-exp"
-                    required
-            >
-            <small class="field-requirement">
-                Required format: MM/YYYY. The card must not be expired.
-            </small>
+                    <small class="requirement">Required. You must accept the terms and conditions.</small>
 
-        </fieldset>
+                    <input type="submit" value="Submit my details">
+                </fieldset>
 
-        <!-- Terms and Conditions -->
-        <fieldset>
-            <legend>Terms and Conditions</legend>
+            </fieldset>
 
-            <label class="terms-label">
-                <input
-                        type="checkbox"
-                        id="terms"
-                        name="terms"
-                        required
-                >
-                I accept the Terms and Conditions
-                <span class="required">*</span>
-            </label>
-
-            <small class="field-requirement">
-                You must accept the terms before submitting the form.
-            </small>
-
-        </fieldset>
-
-        <!-- Submit Button -->
-        <button type="submit">Submit</button>
-
-    </form>
-
+        </form>
+    </div>
 </article>
 
-<footer>
-    Carlos Pereira 2026
-</footer>
+<footer>Carlos Pereira 2026</footer>
 
 </body>
 </html>
