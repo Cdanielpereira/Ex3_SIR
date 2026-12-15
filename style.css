@@ -1,77 +1,141 @@
+
 /* Basic reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: sans-serif;
-    font-size: 12px;
+    font-family: Arial, sans-serif;
+}
+
+/* Body styling */
+body {
+    background-color: white;
+    padding: 10px;
+}
+
+/* Header styling */
+header {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 15px 0;
 }
 
 /* Container styling */
 form {
-    max-width: 600px;
+    max-width: 850px;
     margin: 1em auto;
-    padding: 1em;
-    /* ... */
+    padding: 20px;
+    background-color: #c5ddfc;
+    border-radius: 12px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 /* Fieldset styling */
 fieldset {
-    /* ... */
+    background-color: #dcecff;
     border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
     position: relative;
 }
 
 /* Legend styling */
 legend {
-     /* ... */
+    background-color: #ff6347;
+    color: white;
+    font-weight: bold;
+    text-align: center;
     border: 1px solid green;
+    border-radius: 15px;
+    padding: 2px 18px;
 }
 
-/* Label and input styling */
+/* Label styling */
 label {
     display: block;
-    /* ... */
+    font-weight: bold;
+    font-size: 16px;
+    margin: 8px 0;
+    color: black;
 }
 
+/* Input and select styling */
 input[type="text"],
 input[type="email"],
-input[type="password"],
-textarea,
-select{
-    /* ... */
+select {
+    display: block;
+    width: calc(100% - 36px);
+    margin: 8px 18px 12px;
+    padding: 18px;
+    font-size: 16px;
+    background-color: white;
     border: 1px solid #ccc;
+    border-radius: 12px;
+}
+
+/* Focus styling */
+input:focus,
+select:focus {
+    outline: none;
+    border: 2px solid #007bff;
+}
+
+/* Radio buttons */
+input[type="radio"] {
+    margin-right: 6px;
+    accent-color: #007bff;
 }
 
 /* Checkbox styling */
 input[type="checkbox"] {
-    margin-right: 1em;
+    margin-right: 12px;
+    accent-color: #007bff;
 }
 
-/* Button styling */
-button[type="submit"],
+/* Submit button */
 input[type="submit"] {
-    /* ... */
-    background-color: #007BFF;
-
+    display: block;
+    width: calc(100% - 36px);
+    margin: 10px 18px 0;
+    padding: 12px;
+    font-size: 20px;
+    color: white;
+    background-color: #007bff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
 }
 
-button[type="submit"]:hover,
+/* Button hover */
 input[type="submit"]:hover {
     background-color: #0056b3;
 }
 
 /* Responsive adjustments */
 @media (max-width: 600px) {
-    form {
-        padding: 1em;
+    body {
+        padding: 5px;
     }
 
-    button[type="submit"],
+    form {
+        padding: 12px;
+    }
+
+    fieldset {
+        padding: 12px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select {
+        width: 100%;
+        margin: 8px 0 12px;
+    }
+
     input[type="submit"] {
-        font-size: 1.2em;
+        width: 100%;
+        margin: 10px 0 0;
     }
 }
-
-
